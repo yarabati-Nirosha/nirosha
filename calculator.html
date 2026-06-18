@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FD Calculator</title>
+
+<style>
+    body{
+        font-family: Arial, sans-serif;
+        background:#f4f4f4;
+        display:flex;
+        justify-content:center;
+        align-items:center;
+        height:100vh;
+    }
+
+    .container{
+        background:white;
+        padding:25px;
+        border-radius:10px;
+        width:400px;
+        box-shadow:0 0 10px rgba(0,0,0,0.2);
+    }
+
+    h2{
+        text-align:center;
+        margin-bottom:20px;
+    }
+
+    .input-group{
+        margin-bottom:20px;
+    }
+
+    label{
+        font-weight:bold;
+        display:block;
+        margin-bottom:8px;
+    }
+
+    input[type="range"]{
+        width:100%;
+    }
+
+    .value{
+        color:blue;
+        font-weight:bold;
+    }
+
+    button{
+        width:100%;
+        padding:10px;
+        background:#007bff;
+        color:white;
+        border:none;
+        border-radius:5px;
+        cursor:pointer;
+        font-size:16px;
+    }
+
+    button:hover{
+        background:#0056b3;
+    }
+
+    #result{
+        margin-top:20px;
+        padding:15px;
+        border:2px solid #007bff;
+        border-radius:5px;
+        text-align:center;
+        font-size:18px;
+        font-weight:bold;
+        background:#eef5ff;
+    }
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h2>FD Calculator</h2>
+
+    <div class="input-group">
+        <label>Interest Rate:
+            <span id="rateValue" class="value">5%</span>
+        </label>
+        <input type="range" id="rate" min="0" max="15" value="5">
+    </div>
+
+    <div class="input-group">
+        <label>Amount:
+            <span id="amountValue" class="value">50000</span>
+        </label>
+        <input type="range" id="amount" min="5000" max="1000000" step="1000" value="50000">
+    </div>
+
+    <div class="input-group">
+        <label>Duration:
+            <span id="monthsValue" class="value">6</span>Months
+        </label>
+        <input type="range" id="months" min="3" max="9" value="6">
+    </div>
+
+    <button onclick="calculateFD()">Calculate</button>
+
+    <div id="result">
+    
+    </div>
+</div>
+
+<script>
+const rate = document.getElementById("rate");
+const amount = document.getElementById("amount");
+const months = document.getElementById("months");
+
+rate.oninput = () => {
+    document.getElementById("rateValue").textContent = rate.value + "%";
+};
+
+amount.oninput = () => {
+    document.getElementById("amountValue").textContent =
+        Number(amount.value).toLocaleString();
+};
+
+months.oninput = () => {
+    document.getElementById("monthsValue").textContent = months.value;
+};
+
+function calculateFD() {
+    let P = parseFloat(amount.value);
+    let R = parseFloat(rate.value);
+    let T = parseFloat(months.value) / 12;
+
+    // Simple Interest Formula
+    let interest = (P * R * T) / 100;
+    let Amount = P + interest;
+
+    document.getElementById("result").innerHTML =
+        ` Amount: ₹${Amount.toFixed(2)}`;
+}
+</script>
+
+</body>
+</html>
